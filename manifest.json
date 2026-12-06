@@ -1,0 +1,32 @@
+{
+  "name": "FIT WITH AG — Calisthenics & Hypertrophy",
+  "short_name": "FIT WITH AG",
+  "description": "Hardcore Power-Tower-safe Calisthenics & Kettlebell Hypertrophy Tracker with History, Body Metrics, Progress Photos & AI Coach.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
+  "categories": ["fitness", "health", "sports"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

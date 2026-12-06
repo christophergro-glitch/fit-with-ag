@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>FIT WITH AG — Calisthenics &amp; Hypertrophy</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="hazard-strip"></div>
+  <div class="header-top">
+    <div class="brand">
+      <img src="./icons/icon.svg" alt="FIT WITH AG" class="brand-logo">
+      <div class="brand-text">
+        <h1>FIT WITH AG</h1>
+        <span class="brand-tag">IRON PROTOCOL</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="wakeBtn" class="btn-small" type="button">SCREEN</button>
+      <button id="settingsBtn" class="btn-small" type="button" aria-label="Settings and Backup">SETTINGS</button>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Main Navigation">
+    <button class="nav-tab active" data-view="workout" type="button">WORKOUT</button>
+    <button class="nav-tab" data-view="history" type="button">HISTORY</button>
+    <button class="nav-tab" data-view="metrics" type="button">METRICS</button>
+    <button class="nav-tab" data-view="photos" type="button">PHOTOS / AI</button>
+  </nav>
+</header>
+
+<div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+<main id="app-content"></main>
+
+<div id="timerBar" class="timer-bar">
+  <div class="timer-info">
+    <div id="timerDisplay" class="timer-time">00:00</div>
+    <div id="timerNextText" class="timer-next">CHECK SET TO ARM REST TIMER</div>
+  </div>
+  <div class="timer-controls">
+    <button class="timer-btn" id="timer45Btn" type="button">45S</button>
+    <button class="timer-btn" id="timer60Btn" type="button">60S</button>
+    <button class="timer-btn" id="timerAdd15Btn" type="button">+15S</button>
+    <button class="timer-btn stop" id="timerStopBtn" type="button">STOP</button>
+  </div>
+</div>
+
+<!-- Settings & Backup Modal -->
+<div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h2 id="settingsTitle">SETTINGS &amp; BACKUP</h2>
+      <button id="closeSettingsBtn" class="btn-small" type="button">CLOSE</button>
+    </div>
+
+    <div class="form-field" style="margin-bottom:10px;">
+      <label for="weightStepSelect">Default Weight Stepper Increment</label>
+      <select id="weightStepSelect" class="input">
+        <option value="0.5">0.5 kg</option>
+        <option value="1">1 kg (Recommended for VEVOR + Vest)</option>
+        <option value="2">2 kg</option>
+      </select>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-title">GEMINI AI COACH (OPTIONAL, $0 FREE TIER)</div>
+    <p class="hint-text" style="margin-bottom:8px;">
+      Paste your own free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+      Your key is stored <strong>only on this device</strong> (`localStorage`), and API requests send <code>store: false</code> so physique photos are not retained in Gemini history.
+    </p>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="geminiApiKeyInput">Google AI Studio API Key</label>
+        <input id="geminiApiKeyInput" class="input" type="password" placeholder="AIza..." autocomplete="off">
+      </div>
+      <div class="form-field full">
+        <label for="geminiModelSelect">Gemini Model</label>
+        <select id="geminiModelSelect" class="input">
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen (Balanced Default)</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast / Lowest Quota)</option>
+        </select>
+      </div>
+    </div>
+    <button id="saveSettingsBtn" class="btn-blue" type="button">Save Settings</button>
+
+    <hr class="divider">
+
+    <div class="section-title">BACKUP &amp; RESTORE</div>
+    <label class="checkbox-inline">
+      <input id="includePhotosExport" type="checkbox" checked>
+      Include Progress Photos in JSON Backup
+    </label>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+      <button id="exportBackupBtn" class="btn-secondary" type="button">EXPORT JSON</button>
+      <label class="btn-secondary" style="text-align:center; display:flex; align-items:center; justify-content:center;">
+        IMPORT JSON
+        <input id="importBackupInput" type="file" accept="application/json,.json" style="display:none;">
+      </label>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-title">RESET PLAN</div>
+    <p class="hint-text" style="margin-bottom:8px;">
+      Restores the default 3-day Power-Tower-safe + VEVOR 20 kg KB plan (saves a snapshot first so you can roll back).
+    </p>
+    <button id="resetAllPlanBtn" class="btn-small danger" style="width:100%; padding:10px;" type="button">Reset Full Plan to Default</button>
+  </div>
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
